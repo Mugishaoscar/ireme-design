@@ -1,0 +1,13 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Home | Ireme Design{% endblock %}
+
+{% block content %}
+    <h1>Photo editing, printing and custom banners</h1>
+    <p>Bring your photos and ideas to life with Ireme Design.</p>
+
+    <div class="actions">
+        <a class="button" href="{% url 'our_work' %}">Explore Our Work</a>
+        <a href="{% url 'services' %}">See our services</a>
+    </div>
+{% endblock %}
