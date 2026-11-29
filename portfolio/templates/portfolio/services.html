@@ -1,0 +1,26 @@
+{% extends "portfolio/base.html" %}
+
+{% block title %}Services | Ireme Design{% endblock %}
+
+{% block content %}
+    <h1>Our Services</h1>
+
+    <div class="service-grid">
+        <article class="service-card">
+            <h2>Photo Editing</h2>
+            <p>Portrait retouching, colour correction and background cleanup.</p>
+        </article>
+
+        <article class="service-card">
+            <h2>Photo Printing</h2>
+            <p>Print your portraits, graduation photos and other memories.</p>
+        </article>
+
+        <article class="service-card">
+            <h2>Banners</h2>
+            <p>Design and print banners for events and business promotions.</p>
+        </article>
+    </div>
+
+    <a class="button" href="{% url 'contact' %}">Request a quote</a>
+{% endblock %}
