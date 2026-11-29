@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Ireme Design{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font: 1rem/1.6 system-ui, sans-serif;
+            color: #241832;
+            background: #faf6ee;
+        }
+        .container {
+            width: min(960px, calc(100% - 2rem));
+            margin-inline: auto;
+        }
+        header, footer {
+            background: #482354;
+            color: white;
+            padding: 1rem 0;
+        }
+        header .container, nav, .actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        header .container { justify-content: space-between; }
+        header a { color: inherit; }
+        .brand { font-weight: 700; text-decoration: none; }
+        main { padding-block: 2.5rem; }
+        h1, h2 { line-height: 1.2; }
+        h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
+        .button {
+            display: inline-block;
+            padding: .6rem 1rem;
+            border-radius: .35rem;
+            background: #f5c962;
+            color: #241832;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+            gap: 1rem;
+            margin-block: 1.5rem;
+        }
+        .service-card {
+            padding: 1rem;
+            border: 1px solid #ded2e1;
+            border-radius: .5rem;
+            background: white;
+        }
+        .service-card h2 { margin-top: 0; }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="container">
+            <a class="brand" href="{% url 'home' %}">Ireme Design</a>
+            <nav aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'services' %}">Services</a>
+                <a href="{% url 'our_work' %}">Our Work</a>
+                <a href="{% url 'contact' %}">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">Ireme Design · Photo &amp; Print Studio</div>
+    </footer>
+</body>
+</html>
