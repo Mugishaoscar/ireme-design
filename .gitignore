@@ -1,0 +1,15 @@
+# Python virtual environment and cache files
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local Django database and uploaded photos
+/db.sqlite3
+/media/
+
+# Local environment variables and secrets
+.env
+
+# Collected static files
+/staticfiles/
