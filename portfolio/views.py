@@ -1,6 +1,6 @@
 from django.shortcuts import render
 
-from .models import Project
+from .models import Project, Testimonial
 
 
 def our_work(request):
@@ -21,4 +21,10 @@ def our_work(request):
         "pairs": pairs,
         "portraits": portraits,
         "landscapes": landscapes,
+    })
+
+def home(request):
+    testimonials = Testimonial.objects.filter(published=True).order_by("-id")
+    return render(request, "portfolio/home.html", {
+        "testimonials": testimonials,
     })

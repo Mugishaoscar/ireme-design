@@ -1,13 +1,376 @@
 {% extends "portfolio/base.html" %}
+{% load static %}
 
 {% block title %}Home | Ireme Design{% endblock %}
+{% block main_class %}home-main{% endblock %}
+
+{% block extra_head %}
+<style>
+    .home-main {
+        width: 100%;
+        padding: 0;
+        color: #3c1736;
+        background: #fff;
+    }
+
+    .home-wrap {
+        width: min(1280px, calc(100% - 2rem));
+        margin-inline: auto;
+    }
+
+    .home-intro {
+        padding-block: clamp(2rem, 5vw, 4rem) 2rem;
+        text-align: center;
+    }
+
+    .home-intro h1 {
+        max-width: 26ch;
+        margin: 0 auto;
+        font-size: clamp(2rem, 4.4vw, 3.5rem);
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+    }
+
+    .home-intro p {
+        max-width: 52ch;
+        margin: 0.8rem auto 1.35rem;
+        color: #594d58;
+    }
+
+    .home-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .home-action {
+        display: inline-block;
+        padding: 0.7rem 1.15rem;
+        border: 2px solid #631243;
+        border-radius: 0.5rem;
+        background: #631243;
+        color: #fff;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .home-action--outline {
+        background: #fff;
+        color: #631243;
+    }
+
+    .home-action:hover {
+        border-color: #3c1736;
+        background: #3c1736;
+        color: #fff;
+    }
+
+    .home-services {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(0.75rem, 2vw, 1.5rem);
+        padding-bottom: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .home-service {
+        display: block;
+        color: inherit;
+        text-align: center;
+        text-decoration: none;
+    }
+
+    .home-service img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 0.6rem;
+        background: #f4edf3;
+    }
+
+    .home-service h2 {
+        margin: 0.8rem 0 0;
+        font-size: clamp(1.15rem, 2vw, 1.55rem);
+    }
+
+    .home-service h2::after {
+        display: block;
+        width: 2.5rem;
+        height: 3px;
+        margin: 0.6rem auto 0;
+        background: #c58a17;
+        content: "";
+    }
+
+    .home-service:hover h2 {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+    }
+
+    .home-testimonials {
+        padding-block: clamp(2rem, 5vw, 3.5rem);
+        background: #f7f1f6;
+    }
+
+    .home-testimonials h2 {
+        margin: 0 0 1.25rem;
+        font-size: clamp(1.65rem, 3vw, 2.4rem);
+    }
+
+    .review-track {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: calc((100% - 2rem) / 3);
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+
+    .review-card {
+        padding: 1.25rem;
+        border: 1px solid #e4d5e1;
+        border-radius: 0.6rem;
+        background: #fff;
+        overflow-wrap: anywhere;
+        scroll-snap-align: start;
+    }
+
+    .review-card blockquote {
+        margin: 0 0 0.8rem;
+    }
+
+    .review-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1rem;
+    }
+
+    .review-controls button {
+        padding: 0.55rem 0.9rem;
+        border: 1px solid #631243;
+        border-radius: 0.4rem;
+        background: #fff;
+        color: #631243;
+        font: inherit;
+        cursor: pointer;
+    }
+
+    .review-controls button:disabled {
+        opacity: 0.45;
+        cursor: default;
+    }
+
+    @media (max-width: 640px) {
+        .home-services {
+            grid-template-columns: 1fr;
+        }
+
+        .review-track {
+            grid-auto-columns: 100%;
+        }
+    }
+    .home-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding-block: 1.5rem 2rem;
+    text-align: left;
+}
+
+.home-intro h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    text-wrap: wrap;
+}
+
+.home-intro p {
+    margin: 0.75rem 0 1.25rem;
+}
+
+.home-intro .home-actions {
+    justify-content: flex-start;
+}
+
+.home-welcome-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 0.6rem;
+}
+
+@media (max-width: 760px) {
+    .home-intro {
+        grid-template-columns: 1fr;
+    }
+}
+.review-track {
+    display: block;
+    overflow-x: auto;
+    scroll-snap-type: none;
+    container-type: inline-size;
+}
+
+.review-belt {
+    display: flex;
+    width: max-content;
+}
+
+.review-group {
+    display: flex;
+    flex: none;
+    gap: 1rem;
+    padding-inline-end: 1rem;
+}
+
+.review-card {
+    flex: 0 0 calc((100cqw - 2rem) / 3);
+}
+
+.review-belt {
+    position: relative;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .review-track {
+        overflow: hidden;
+    }
+
+    .review-belt.is-sliding {
+    transition: transform 1100ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .review-group[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .review-card {
+        flex-basis: 85cqw;
+    }
+}
+</style>
+{% endblock %}
 
 {% block content %}
-    <h1>Photo editing, printing and custom banners</h1>
-    <p>Bring your photos and ideas to life with Ireme Design.</p>
+<section class="home-intro home-wrap">
+    <div class="home-intro-copy">
+        <h1>Photo editing, printing &amp; custom banners</h1>
+        <p>Welcome to Ireme Design. Explore our photo and print work or tell us what you’d like to make.</p>
 
-    <div class="actions">
-        <a class="button" href="{% url 'our_work' %}">Explore Our Work</a>
-        <a href="{% url 'services' %}">See our services</a>
+        <div class="home-actions">
+            <a class="home-action" href="{% url 'our_work' %}">Explore Our Work</a>
+            <a class="home-action home-action--outline" href="{% url 'contact' %}">
+                Request a Quote
+            </a>
+        </div>
     </div>
+
+    <img class="home-welcome-image"
+         src="{% static 'portfolio/images/hero.webp' %}"
+         alt="Photo prints and a custom banner in a print studio">
+</section>
+
+<section class="home-services home-wrap" aria-label="Featured services">
+    <a class="home-service" href="{% url 'services' %}">
+        <img src="{% static 'portfolio/images/photo-editing.png' %}"
+             alt="Before-and-after comparison of a retouched portrait">
+        <h2>Photo Editing</h2>
+    </a>
+
+    <a class="home-service" href="{% url 'services' %}">
+        <img src="{% static 'portfolio/images/photo-printing.png' %}"
+             alt="Stack of finished photo prints">
+        <h2>Photo Printing</h2>
+    </a>
+
+    <a class="home-service" href="{% url 'services' %}">
+        <img src="{% static 'portfolio/images/custom-banners.png' %}"
+             alt="A custom printed banner on display">
+        <h2>Custom Banners</h2>
+    </a>
+</section>
+
+{% if testimonials %}
+<section class="home-testimonials" aria-labelledby="reviews-heading">
+    <div class="home-wrap">
+        <h2 id="reviews-heading">What our clients say</h2>
+
+        <div class="review-track" tabindex="0" aria-label="Client testimonials">
+    <div class="review-belt">
+        {% for copy in "12" %}
+            <div class="review-group"{% if copy == "2" %} aria-hidden="true"{% endif %}>
+                {% for testimonial in testimonials %}
+                    <article class="review-card">
+                        <blockquote>{{ testimonial.message }}</blockquote>
+                        <strong>{{ testimonial.customer_name }}</strong>
+                    </article>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+        <div class="review-controls">
+            <button type="button" id="review-previous" aria-controls="review-track">
+                Previous
+            </button>
+            <button type="button" id="review-next" aria-controls="review-track">
+                Next
+            </button>
+        </div>
+    </div>
+</section>
+
+<script>
+    const belt = document.querySelector(".review-belt");
+    const group = belt.querySelector(".review-group");
+    const cards = Array.from(group.children);
+    const duplicate = group.nextElementSibling;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let current = 0;
+
+    function positionAt(index) {
+        const target = index === cards.length ? duplicate : cards[index];
+        belt.style.transform = `translateX(-${target.offsetLeft}px)`;
+    }
+
+    function advanceReview() {
+        if (motion.matches || document.hidden || cards.length < 2) return;
+
+        belt.classList.add("is-sliding");
+        current += 1;
+        positionAt(current);
+    }
+
+    belt.addEventListener("transitionend", (event) => {
+        if (event.target !== belt || event.propertyName !== "transform") return;
+
+        if (current === cards.length) {
+            // Both groups start with the same review, so this reset is invisible.
+            belt.classList.remove("is-sliding");
+            current = 0;
+            positionAt(current);
+        }
+
+        window.setTimeout(advanceReview, 6000);
+    });
+
+    if (cards.length > 1) {
+        window.setTimeout(advanceReview, 6000);
+    }
+
+    window.addEventListener("resize", () => {
+        if (!motion.matches) positionAt(current);
+    });
+</script>
+{% endif %}
 {% endblock %}

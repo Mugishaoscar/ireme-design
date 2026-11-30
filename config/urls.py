@@ -20,10 +20,10 @@ from django.contrib import admin
 from django.urls import path
 from django.views.generic import TemplateView
 
-from portfolio.views import our_work
+from portfolio.views import home, our_work
 
 urlpatterns = [
-    path("", TemplateView.as_view(template_name="portfolio/home.html"), name="home"),
+    path("", home, name="home"),
     path(
         "services/",
         TemplateView.as_view(template_name="portfolio/services.html"),
