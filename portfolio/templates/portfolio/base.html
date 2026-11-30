@@ -131,6 +131,67 @@ footer {
         width: 100%;
     }
 }
+.site-footer {
+    background: #241832;
+    color: #fff;
+    padding: 1.5rem 0 0;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-inline: clamp(12px, 4vw, 48px);
+}
+
+.site-footer h2 {
+    margin: 0 0 .5rem;
+    font-size: 1rem;
+    color: #f5c962;
+}
+
+.site-footer p {
+    max-width: 36ch;
+    margin: 0;
+}
+
+.footer-links {
+    display: grid;
+    gap: .3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+    color: #f5c962;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    margin-top: 1.25rem;
+    padding: .75rem 12px;
+    border-top: 1px solid #554461;
+    text-align: center;
+    font-size: .875rem;
+}
+@media (max-width: 900px) {
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
     </style>
     {% block extra_head %}{% endblock %}
 </head>
@@ -158,8 +219,43 @@ footer {
         {% block content %}{% endblock %}
     </main>
 
-    <footer>
-        <div class="container">Ireme Design · Photo &amp; Print Studio</div>
-    </footer>
+   <footer class="site-footer">
+    <div class="footer-inner">
+        <section>
+            <h2>About Ireme Design</h2>
+            <p>We edit and print photos and design custom banners for businesses,
+               events, and special occasions.</p>
+        </section>
+
+        <section>
+            <h2>Quick Links</h2>
+            <ul class="footer-links">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'services' %}">Services</a></li>
+                <li><a href="{% url 'our_work' %}">Our Work</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Social Media</h2>
+            <ul class="footer-links">
+                {# Add the client's verified profile links here. #}
+                <li><a href="{% url 'contact' %}">Contact the studio</a></li>
+            </ul>
+        </section>
+        <section>
+    <h2>Contact</h2>
+    <ul class="footer-links">
+        <li><a href="{% url 'contact' %}">Contact the studio</a></li>
+        {# Add the studio's phone number, email, and location here. #}
+    </ul>
+</section>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; {% now "Y" %} Ireme Design
+    </div>
+</footer>
 </body>
 </html>
