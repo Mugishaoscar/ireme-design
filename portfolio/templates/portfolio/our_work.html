@@ -27,32 +27,74 @@
 }
         figcaption { margin-top: .5rem; text-align: center; }
         article { margin-bottom: 2rem; }
+        .gallery-section {
+    margin-block: 2rem;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.photo-grid figure {
+    min-width: 0;
+    margin: 0;
+}
+
+.photo-grid img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #f5f5f5;
+}
+
+@media (max-width: 700px) {
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 440px) {
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+}
     </style>
 {% endblock %}
 
 {% block content %}
-    <h1>Our Work</h1>
+<h1>Our Work</h1>
 
-    {% for project in projects %}
-        <article>
-            <h2>{{ project.title }}</h2>
-            <div class="photos{% if project.before_photo %} photos--pair{% endif %}">
-                {% if project.before_photo %}
+{% if pairs %}
+    <section class="gallery-section">
+        <h2>Before &amp; After</h2>
+
+        {% for project in pairs %}
+            <article>
+                <h3>{{ project.title }}</h3>
+                <div class="photos photos--pair">
                     <figure>
-                        <img src="{{ project.before_photo.url }}" alt="Original photo for {{ project.title }}">
+                        <img src="{{ project.before_photo.url }}"
+                             alt="Original photo for {{ project.title }}">
                         <figcaption>Before</figcaption>
                     </figure>
-                {% endif %}
-
-                <figure>
-                    <img src="{{ project.after_photo.url }}" alt="Finished work for {{ project.title }}">
-                    {% if project.before_photo %}
+                    <figure>
+                        <img src="{{ project.after_photo.url }}"
+                             alt="Edited photo for {{ project.title }}">
                         <figcaption>After</figcaption>
-                    {% endif %}
-                </figure>
-            </div>
-        </article>
-    {% empty %}
-        <p>No published projects yet.</p>
-    {% endfor %}
+                    </figure>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+{% endif %}
+
+{% include "portfolio/photo_grid.html" with photos=portraits heading="Portrait" %}
+{% include "portfolio/photo_grid.html" with photos=landscapes heading="Landscape" %}
+
+{% if not pairs and not portraits and not landscapes %}
+    <p>No published projects yet.</p>
+{% endif %}
 {% endblock %}

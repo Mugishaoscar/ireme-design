@@ -1,0 +1,17 @@
+{% if photos %}
+    <section class="gallery-section">
+        <h2>{{ heading }}</h2>
+        <div class="photo-grid">
+            {% for project in photos %}
+                <figure>
+                    <img
+                        src="{{ project.after_photo.url }}"
+                        alt="{{ project.title }}"
+                        loading="lazy"
+                    >
+                    <figcaption>{{ project.title }}</figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}

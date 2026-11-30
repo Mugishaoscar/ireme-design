@@ -55,19 +55,102 @@
             background: white;
         }
         .service-card h2 { margin-top: 0; }
+        body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+header {
+    border-bottom: 3px solid #f5c962;
+}
+
+header .brand {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+}
+
+header nav {
+    gap: 0.35rem;
+}
+
+header nav a {
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.35rem;
+    text-decoration: none;
+}
+
+header nav a:hover {
+    background-color: #653570;
+}
+
+header nav a[aria-current="page"] {
+    background-color: #f5c962;
+    color: #241832;
+    font-weight: 700;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+footer {
+    background: #241832;
+    padding: 1.25rem 0;
+}
+
+@media (max-width: 600px) {
+    header .container {
+    width: 100%;
+    padding-inline: 1rem;
+    justify-content: space-between;
+}
+
+    header nav {
+        width: 100%;
+    }
+}
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    width: 100%;
+    padding-inline: 12px;
+}
+
+@media (max-width: 600px) {
+    .header-inner nav {
+        width: 100%;
+    }
+}
     </style>
     {% block extra_head %}{% endblock %}
 </head>
 <body>
     <header>
-        <div class="container">
+        <div class="header-inner">
             <a class="brand" href="{% url 'home' %}">Ireme Design</a>
             <nav aria-label="Main navigation">
-                <a href="{% url 'home' %}">Home</a>
-                <a href="{% url 'services' %}">Services</a>
-                <a href="{% url 'our_work' %}">Our Work</a>
-                <a href="{% url 'contact' %}">Contact</a>
-            </nav>
+    <a href="{% url 'home' %}"
+       {% if request.resolver_match.url_name == "home" %}aria-current="page"{% endif %}>Home</a>
+
+    <a href="{% url 'services' %}"
+       {% if request.resolver_match.url_name == "services" %}aria-current="page"{% endif %}>Services</a>
+
+    <a href="{% url 'our_work' %}"
+       {% if request.resolver_match.url_name == "our_work" %}aria-current="page"{% endif %}>Our Work</a>
+
+    <a href="{% url 'contact' %}"
+       {% if request.resolver_match.url_name == "contact" %}aria-current="page"{% endif %}>Contact</a>
+</nav>
         </div>
     </header>
 
