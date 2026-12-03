@@ -1,100 +1,71 @@
-
 {% extends "portfolio/base.html" %}
 
 {% block title %}Our Work | Ireme Design{% endblock %}
-
-{% block extra_head %}
-     <style>
-        body { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
-        .photos { display: grid; gap: 1rem; }
-        .photos--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        figure { margin: 0; }
-        .photos {
-    max-width: 720px;
-    margin-inline: auto;
-}
-
-.photos figure {
-    min-width: 0;
-}
-
-.photos img {
-    display: block;
-    width: 100%;
-    height: clamp(140px, 30vw, 260px);
-    object-fit: contain;
-    background-color: #f5f5f5;
-}
-        figcaption { margin-top: .5rem; text-align: center; }
-        article { margin-bottom: 2rem; }
-        .gallery-section {
-    margin-block: 2rem;
-}
-
-.photo-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-.photo-grid figure {
-    min-width: 0;
-    margin: 0;
-}
-
-.photo-grid img {
-    display: block;
-    width: 100%;
-    height: 220px;
-    object-fit: contain;
-    background: #f5f5f5;
-}
-
-@media (max-width: 700px) {
-    .photo-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 440px) {
-    .photo-grid {
-        grid-template-columns: 1fr;
-    }
-}
-    </style>
-{% endblock %}
+{% block description %}Before-and-after photo edits, finished prints and banners by Ireme Design.{% endblock %}
 
 {% block content %}
-<h1>Our Work</h1>
+<header class="page-head wrap">
+    <h1>Our work</h1>
+    <p class="lead">Photos we have edited and printed for our clients. Select any photo to see it larger.</p>
+</header>
 
-{% if pairs %}
-    <section class="gallery-section">
-        <h2>Before &amp; After</h2>
+<div class="section wrap">
+    {% if pairs %}
+    <section class="work-section" aria-labelledby="pairs-heading">
+        <h2 id="pairs-heading">Before &amp; after</h2>
 
-        {% for project in pairs %}
-            <article>
-                <h3>{{ project.title }}</h3>
-                <div class="photos photos--pair">
-                    <figure>
-                        <img src="{{ project.before_photo.url }}"
-                             alt="Original photo for {{ project.title }}">
-                        <figcaption>Before</figcaption>
-                    </figure>
-                    <figure>
-                        <img src="{{ project.after_photo.url }}"
-                             alt="Edited photo for {{ project.title }}">
-                        <figcaption>After</figcaption>
-                    </figure>
-                </div>
-            </article>
-        {% endfor %}
+        <div class="pair-list" id="pair-list">
+            {% for project in pairs %}
+                <article class="pair-card{% if forloop.counter > 4 %} is-extra{% endif %}">
+                    <div class="pair-photos">
+                        <figure class="photo-frame">
+                            <a class="photo-button" href="{{ project.before_photo.url }}"
+                               data-caption="{{ project.title }} – before">
+                                <img src="{{ project.before_photo.url }}"
+                                     alt="Original photo for {{ project.title }}" loading="lazy">
+                            </a>
+                            <figcaption class="photo-tag">Before</figcaption>
+                        </figure>
+                        <figure class="photo-frame">
+                            <a class="photo-button" href="{{ project.after_photo.url }}"
+                               data-caption="{{ project.title }} – after">
+                                <img src="{{ project.after_photo.url }}"
+                                     alt="Edited photo for {{ project.title }}" loading="lazy">
+                            </a>
+                            <figcaption class="photo-tag photo-tag--after">After</figcaption>
+                        </figure>
+                    </div>
+                    <h3>{{ project.title }}</h3>
+                </article>
+            {% endfor %}
+        </div>
+
+        {% if pairs|length > 4 %}
+            <div class="view-more" hidden>
+                <button class="btn btn--outline" type="button" data-view-more
+                        aria-controls="pair-list" aria-expanded="false">View more</button>
+            </div>
+        {% endif %}
     </section>
-{% endif %}
+    {% endif %}
 
-{% include "portfolio/photo_grid.html" with photos=portraits heading="Portrait" %}
-{% include "portfolio/photo_grid.html" with photos=landscapes heading="Landscape" %}
+    {% include "portfolio/photo_grid.html" with photos=portraits heading="Portraits" grid_id="portrait-grid" shape="portrait" %}
+    {% include "portfolio/photo_grid.html" with photos=landscapes heading="Landscape photos" grid_id="landscape-grid" shape="landscape" %}
 
-{% if not pairs and not portraits and not landscapes %}
-    <p>No published projects yet.</p>
-{% endif %}
+    {% if not pairs and not portraits and not landscapes %}
+        <div class="empty-state">
+            <h2>New work is on the way</h2>
+            <p>We’re preparing photos of our latest projects. In the meantime, tell us what you’d like to make.</p>
+            <a class="btn" href="{% url 'contact' %}">Request a quote</a>
+        </div>
+    {% endif %}
+</div>
+
+<dialog class="lightbox" id="photo-viewer" aria-label="Photo viewer">
+    <img alt="">
+    <div class="lightbox-bar">
+        <p class="lightbox-caption"></p>
+        <button class="lightbox-close" type="button">Close</button>
+    </div>
+</dialog>
 {% endblock %}

@@ -1,17 +1,24 @@
 {% if photos %}
-    <section class="gallery-section">
-        <h2>{{ heading }}</h2>
-        <div class="photo-grid">
+    <section class="work-section" aria-labelledby="{{ grid_id }}-heading">
+        <h2 id="{{ grid_id }}-heading">{{ heading }}</h2>
+
+        <div class="photo-grid photo-grid--{{ shape }}" id="{{ grid_id }}">
             {% for project in photos %}
-                <figure>
-                    <img
-                        src="{{ project.after_photo.url }}"
-                        alt="{{ project.title }}"
-                        loading="lazy"
-                    >
+                <figure class="photo-frame{% if forloop.counter > 6 %} is-extra{% endif %}">
+                    <a class="photo-button" href="{{ project.after_photo.url }}"
+                       data-caption="{{ project.title }}">
+                        <img src="{{ project.after_photo.url }}" alt="{{ project.title }}" loading="lazy">
+                    </a>
                     <figcaption>{{ project.title }}</figcaption>
                 </figure>
             {% endfor %}
         </div>
+
+        {% if photos|length > 6 %}
+            <div class="view-more" hidden>
+                <button class="btn btn--outline" type="button" data-view-more
+                        aria-controls="{{ grid_id }}" aria-expanded="false">View more</button>
+            </div>
+        {% endif %}
     </section>
 {% endif %}
