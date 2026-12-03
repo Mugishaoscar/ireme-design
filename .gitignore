@@ -13,3 +13,5 @@ __pycache__/
 
 # Collected static files
 /staticfiles/
+# Local database backups
+/db.backup-*.sqlite3
