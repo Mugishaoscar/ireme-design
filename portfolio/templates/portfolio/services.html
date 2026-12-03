@@ -1,26 +1,104 @@
 {% extends "portfolio/base.html" %}
+{% load static %}
 
 {% block title %}Services | Ireme Design{% endblock %}
+{% block description %}Photo editing, photo printing and custom banner design from Ireme Design in Rwanda.{% endblock %}
 
 {% block content %}
-    <h1>Our Services</h1>
+<header class="page-head wrap">
+    <h1>Our services</h1>
+    <p class="lead">From one portrait to a banner for your whole event, we handle the editing,
+       the design and the printing.</p>
+</header>
 
-    <div class="service-grid">
-        <article class="service-card">
-            <h2>Photo Editing</h2>
-            <p>Portrait retouching, colour correction and background cleanup.</p>
-        </article>
+<div class="section wrap">
+    <section class="service-feature" id="editing" aria-labelledby="editing-heading">
+        <div class="service-feature-media">
+            <img src="{% static 'portfolio/images/photo-editing.webp' %}"
+                 width="1200" height="900"
+                 alt="Before-and-after comparison of a retouched portrait">
+        </div>
+        <div>
+            <h2 id="editing-heading" class="gold-rule">Photo editing</h2>
+            <p>Send us your photo and we’ll make it ready to share or print.</p>
+            <ul class="check-list">
+                <li>Portrait retouching</li>
+                <li>Colour and light correction</li>
+                <li>Background cleanup, removal or replacement</li>
+                <li>Cropping and resizing for print or social media</li>
+            </ul>
+            <a class="btn" href="{% url 'contact' %}?service=editing">Request photo editing</a>
+        </div>
+    </section>
 
-        <article class="service-card">
-            <h2>Photo Printing</h2>
-            <p>Print your portraits, graduation photos and other memories.</p>
-        </article>
+    <section class="service-feature" id="printing" aria-labelledby="printing-heading">
+        <div class="service-feature-media">
+            <img src="{% static 'portfolio/images/photo-printing.webp' %}"
+                 width="1200" height="900" loading="lazy"
+                 alt="Stack of finished graduation photo prints">
+        </div>
+        <div>
+            <h2 id="printing-heading" class="gold-rule">Photo printing</h2>
+            <p>Keep your best moments on paper, printed sharp and in true colour.</p>
+            <ul class="check-list">
+                <li>Portraits and family photos</li>
+                <li>Graduation and event photos</li>
+                <li>Prints in the size and quantity you need</li>
+                <li>Editing before printing when a photo needs it</li>
+            </ul>
+            <a class="btn" href="{% url 'contact' %}?service=printing">Request photo printing</a>
+        </div>
+    </section>
 
-        <article class="service-card">
-            <h2>Banners</h2>
-            <p>Design and print banners for events and business promotions.</p>
-        </article>
+    <section class="service-feature" id="banners" aria-labelledby="banners-heading">
+        <div class="service-feature-media">
+            <img src="{% static 'portfolio/images/custom-banners.webp' %}"
+                 width="1200" height="900" loading="lazy"
+                 alt="A graduation ceremony banner on display outdoors">
+        </div>
+        <div>
+            <h2 id="banners-heading" class="gold-rule">Custom banners</h2>
+            <p>Banners designed around your event or brand, then printed and ready to hang.</p>
+            <ul class="check-list">
+                <li>Graduations, weddings and celebrations</li>
+                <li>Business promotions and shop signs</li>
+                <li>Design from your text, photos and logo</li>
+                <li>A proof to approve before we print</li>
+            </ul>
+            <a class="btn" href="{% url 'contact' %}?service=banner">Request a banner</a>
+        </div>
+    </section>
+</div>
+
+<section class="section section--tint" aria-labelledby="steps-heading">
+    <div class="wrap">
+        <div class="section-head">
+            <h2 id="steps-heading">How ordering works</h2>
+        </div>
+        <ol class="steps">
+            <li>
+                <h3>Tell us what you need</h3>
+                <p>Send the request form or a WhatsApp message with your photos, sizes and date.</p>
+            </li>
+            <li>
+                <h3>Approve the price and proof</h3>
+                <p>We confirm the price and show you the edit or design before anything is printed.</p>
+            </li>
+            <li>
+                <h3>Collect your order</h3>
+                <p>We let you know as soon as your photos or banner are ready.</p>
+            </li>
+        </ol>
     </div>
+</section>
 
-    <a class="button" href="{% url 'contact' %}">Request a quote</a>
+<section class="section cta-band" aria-labelledby="cta-heading">
+    <div class="wrap">
+        <div>
+            <h2 id="cta-heading">Ready to start?</h2>
+            <p>Tell us about your photo, print or banner and we’ll reply with a price.</p>
+        </div>
+        <a class="btn btn--light" href="{% url 'contact' %}">Request a quote</a>
+    </div>
+</section>
 {% endblock %}
