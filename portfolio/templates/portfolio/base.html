@@ -1,261 +1,110 @@
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Ireme Design{% endblock %}</title>
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font: 1rem/1.6 system-ui, sans-serif;
-            color: #241832;
-            background: #faf6ee;
-        }
-        .container {
-            width: min(960px, calc(100% - 2rem));
-            margin-inline: auto;
-        }
-        header, footer {
-            background: #482354;
-            color: white;
-            padding: 1rem 0;
-        }
-        header .container, nav, .actions {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-        header .container { justify-content: space-between; }
-        header a { color: inherit; }
-        .brand { font-weight: 700; text-decoration: none; }
-        main { padding-block: 2.5rem; }
-        h1, h2 { line-height: 1.2; }
-        h1 { font-size: clamp(2rem, 6vw, 3.5rem); }
-        .button {
-            display: inline-block;
-            padding: .6rem 1rem;
-            border-radius: .35rem;
-            background: #f5c962;
-            color: #241832;
-            font-weight: 700;
-            text-decoration: none;
-        }
-        .service-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-            gap: 1rem;
-            margin-block: 1.5rem;
-        }
-        .service-card {
-            padding: 1rem;
-            border: 1px solid #ded2e1;
-            border-radius: .5rem;
-            background: white;
-        }
-        .service-card h2 { margin-top: 0; }
-        body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
+    <meta name="description" content="{% block description %}Ireme Design edits and prints photos and designs custom banners for families, graduates, events and businesses in Rwanda.{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}Ireme Design{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Photo editing, photo printing and custom banners in Rwanda.{% endblock %}">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'portfolio/images/hero.webp' %}">
+    <meta name="theme-color" content="#3c1736">
+    <link rel="icon" href="{% static 'portfolio/images/favicon.svg' %}" type="image/svg+xml">
 
-main {
-    flex: 1;
-}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
 
-header {
-    border-bottom: 3px solid #f5c962;
-}
-
-header .brand {
-    font-family: Georgia, serif;
-    font-size: 1.5rem;
-    letter-spacing: 0.02em;
-}
-
-header nav {
-    gap: 0.35rem;
-}
-
-header nav a {
-    padding: 0.45rem 0.75rem;
-    border-radius: 0.35rem;
-    text-decoration: none;
-}
-
-header nav a:hover {
-    background-color: #653570;
-}
-
-header nav a[aria-current="page"] {
-    background-color: #f5c962;
-    color: #241832;
-    font-weight: 700;
-}
-
-:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 3px;
-}
-
-footer {
-    background: #241832;
-    padding: 1.25rem 0;
-}
-
-@media (max-width: 600px) {
-    header .container {
-    width: 100%;
-    padding-inline: 1rem;
-    justify-content: space-between;
-}
-
-    header nav {
-        width: 100%;
-    }
-}
-.header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    width: 100%;
-    padding-inline: 12px;
-}
-
-@media (max-width: 600px) {
-    .header-inner nav {
-        width: 100%;
-    }
-}
-.site-footer {
-    background: #241832;
-    color: #fff;
-    padding: 1.5rem 0 0;
-}
-
-.footer-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
-    padding-inline: clamp(12px, 4vw, 48px);
-}
-
-.site-footer h2 {
-    margin: 0 0 .5rem;
-    font-size: 1rem;
-    color: #f5c962;
-}
-
-.site-footer p {
-    max-width: 36ch;
-    margin: 0;
-}
-
-.footer-links {
-    display: grid;
-    gap: .3rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.footer-links a {
-    color: #fff;
-    text-decoration: none;
-}
-
-.footer-links a:hover,
-.footer-links a:focus-visible {
-    color: #f5c962;
-    text-decoration: underline;
-}
-
-.footer-bottom {
-    margin-top: 1.25rem;
-    padding: .75rem 12px;
-    border-top: 1px solid #554461;
-    text-align: center;
-    font-size: .875rem;
-}
-@media (max-width: 900px) {
-    .footer-inner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-@media (max-width: 600px) {
-    .footer-inner {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-}
-    </style>
+    <script>document.documentElement.classList.add("js");</script>
+    <script src="{% static 'portfolio/js/site.js' %}" defer></script>
     {% block extra_head %}{% endblock %}
 </head>
 <body>
-    <header>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
         <div class="header-inner">
             <a class="brand" href="{% url 'home' %}">Ireme Design</a>
-            <nav aria-label="Main navigation">
-    <a href="{% url 'home' %}"
-       {% if request.resolver_match.url_name == "home" %}aria-current="page"{% endif %}>Home</a>
 
-    <a href="{% url 'services' %}"
-       {% if request.resolver_match.url_name == "services" %}aria-current="page"{% endif %}>Services</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle-bars" aria-hidden="true"></span>
+                Menu
+            </button>
 
-    <a href="{% url 'our_work' %}"
-       {% if request.resolver_match.url_name == "our_work" %}aria-current="page"{% endif %}>Our Work</a>
-
-    <a href="{% url 'contact' %}"
-       {% if request.resolver_match.url_name == "contact" %}aria-current="page"{% endif %}>Contact</a>
-</nav>
+            {% with current=request.resolver_match.url_name %}
+            <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="{% url 'home' %}" {% if current == "home" %}aria-current="page"{% endif %}>Home</a></li>
+                    <li><a href="{% url 'services' %}" {% if current == "services" %}aria-current="page"{% endif %}>Services</a></li>
+                    <li><a href="{% url 'our_work' %}" {% if current == "our_work" %}aria-current="page"{% endif %}>Our Work</a></li>
+                    <li><a href="{% url 'contact' %}" {% if current == "contact" %}aria-current="page"{% endif %}>Contact</a></li>
+                </ul>
+            </nav>
+            {% endwith %}
         </div>
     </header>
 
-    <main class="{% block main_class %}container{% endblock %}">
+    <main id="main">
         {% block content %}{% endblock %}
     </main>
 
-   <footer class="site-footer">
-    <div class="footer-inner">
-        <section>
-            <h2>About Ireme Design</h2>
-            <p>We edit and print photos and design custom banners for businesses,
-               events, and special occasions.</p>
-        </section>
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <section aria-labelledby="footer-about">
+                <h2 id="footer-about" class="visually-hidden">About Ireme Design</h2>
+                <p class="footer-brand">Ireme Design</p>
+                <p>We edit and print photos and design custom banners for families,
+                   graduates, events and businesses.</p>
+            </section>
 
-        <section>
-            <h2>Quick Links</h2>
-            <ul class="footer-links">
-                <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="{% url 'services' %}">Services</a></li>
-                <li><a href="{% url 'our_work' %}">Our Work</a></li>
-                <li><a href="{% url 'contact' %}">Contact</a></li>
-            </ul>
-        </section>
+            <section aria-labelledby="footer-links">
+                <h2 id="footer-links">Quick links</h2>
+                <ul class="footer-links">
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'services' %}">Services</a></li>
+                    <li><a href="{% url 'our_work' %}">Our Work</a></li>
+                    <li><a href="{% url 'contact' %}">Request a quote</a></li>
+                </ul>
+            </section>
 
-        <section>
-            <h2>Social Media</h2>
-            <ul class="footer-links">
-                {# Add the client's verified profile links here. #}
-                <li><a href="{% url 'contact' %}">Contact the studio</a></li>
-            </ul>
-        </section>
-        <section>
-    <h2>Contact</h2>
-    <ul class="footer-links">
-        <li><a href="{% url 'contact' %}">Contact the studio</a></li>
-        {# Add the studio's phone number, email, and location here. #}
-    </ul>
-</section>
-    </div>
+            {% if business.social_links %}
+            <section aria-labelledby="footer-social">
+                <h2 id="footer-social">Social media</h2>
+                <ul class="footer-links">
+                    {% for name, url in business.social_links %}
+                        <li><a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </section>
+            {% endif %}
 
-    <div class="footer-bottom">
-        &copy; {% now "Y" %} Ireme Design
-    </div>
-</footer>
+            <section aria-labelledby="footer-contact">
+                <h2 id="footer-contact">Contact</h2>
+                <ul class="footer-links">
+                    {% if business.whatsapp %}
+                        <li><a href="https://wa.me/{{ business.whatsapp_digits }}" target="_blank" rel="noopener">WhatsApp</a></li>
+                    {% endif %}
+                    {% if business.phone %}
+                        <li><a href="tel:{{ business.phone_digits }}">{{ business.phone }}</a></li>
+                    {% endif %}
+                    {% if business.email %}
+                        <li><a href="mailto:{{ business.email }}">{{ business.email }}</a></li>
+                    {% endif %}
+                    {% if business.location %}
+                        <li>{{ business.location }}</li>
+                    {% endif %}
+                    <li><a href="{% url 'contact' %}">Send us a request</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="wrap footer-bottom">
+            &copy; {% now "Y" %} Ireme Design. All rights reserved.
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
 </body>
 </html>
